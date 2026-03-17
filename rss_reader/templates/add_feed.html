@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}RSS Reader - 피드 추가{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>RSS 피드 추가</h2>
+    <form method="post">
+        <div class="form-group">
+            <label for="url">RSS Feed URL</label>
+            <input type="url" id="url" name="url" placeholder="https://example.com/rss.xml" required>
+        </div>
+        <button type="submit" class="btn-primary">피드 추가</button>
+        <a href="{{ url_for('index') }}" class="btn-secondary">취소</a>
+    </form>
+
+    <div class="examples">
+        <h3>예시 RSS 피드</h3>
+        <ul>
+            <li><code>https://feeds.bbci.co.uk/news/world/rss.xml</code> — BBC World News</li>
+            <li><code>https://rss.nytimes.com/services/xml/rss/nyt/World.xml</code> — NYT World</li>
+            <li><code>https://www.reddit.com/r/programming/.rss</code> — Reddit Programming</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

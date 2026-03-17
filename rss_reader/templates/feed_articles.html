@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}{{ feed.title }} - RSS Reader{% endblock %}
+
+{% block content %}
+<div class="feed-header">
+    <h2>{{ feed.title }}</h2>
+    <div class="feed-header-actions">
+        <a href="{{ url_for('fetch_feed', feed_id=feed.id) }}" class="btn-primary">↻ 새로고침</a>
+        <a href="{{ url_for('index') }}" class="btn-secondary">← 돌아가기</a>
+    </div>
+</div>
+
+{% if articles %}
+    <ul class="article-list">
+        {% for article in articles %}
+        <li class="article-item">
+            <a href="{{ article.link }}" target="_blank" class="article-title">{{ article.title }}</a>
+            {% if article.published %}
+                <span class="article-date">{{ article.published }}</span>
+            {% endif %}
+            {% if article.summary %}
+                <p class="article-summary">{{ article.summary | striptags | truncate(200) }}</p>
+            {% endif %}
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="empty-msg">기사가 없습니다. 새로고침을 눌러 기사를 가져오세요.</p>
+{% endif %}
+{% endblock %}

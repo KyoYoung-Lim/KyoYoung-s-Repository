@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}RSS Reader - 홈{% endblock %}
+
+{% block content %}
+<div class="layout">
+    <!-- 사이드바: 피드 목록 -->
+    <aside class="sidebar">
+        <h2>구독 피드 ({{ feeds|length }})</h2>
+        {% if feeds %}
+            <ul class="feed-list">
+                {% for feed in feeds %}
+                <li class="feed-item">
+                    <a href="{{ url_for('feed_articles', feed_id=feed.id) }}">{{ feed.title }}</a>
+                    <div class="feed-actions">
+                        <a href="{{ url_for('fetch_feed', feed_id=feed.id) }}" class="btn-sm btn-refresh" title="새로고침">↻</a>
+                        <form method="post" action="{{ url_for('delete_feed', feed_id=feed.id) }}" style="display:inline">
+                            <button type="submit" class="btn-sm btn-delete" title="삭제"
+                                onclick="return confirm('이 피드를 삭제할까요?')">✕</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-msg">아직 등록된 피드가 없습니다.<br>
+            <a href="{{ url_for('add_feed') }}">+ 피드 추가하기</a></p>
+        {% endif %}
+    </aside>
+
+    <!-- 메인: 최신 기사 -->
+    <section class="articles">
+        <h2>최신 기사</h2>
+        {% if articles %}
+            <ul class="article-list">
+                {% for article in articles %}
+                <li class="article-item">
+                    <span class="feed-badge">{{ article.feed_title }}</span>
+                    <a href="{{ article.link }}" target="_blank" class="article-title">{{ article.title }}</a>
+                    {% if article.published %}
+                        <span class="article-date">{{ article.published }}</span>
+                    {% endif %}
+                    {% if article.summary %}
+                        <p class="article-summary">{{ article.summary | striptags | truncate(150) }}</p>
+                    {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-msg">기사가 없습니다. 피드를 추가하고 새로고침 해보세요.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
